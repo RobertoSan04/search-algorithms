@@ -5,24 +5,26 @@ def a_star(graph, start, goal, heuristic):
     priority_queue = []
     heapq.heappush(priority_queue, (heuristic[start], 0, start, [start]))
 
-    visited = set()
+    # Cheapest known cost to each node. A node is reopened when a cheaper way to it
+    # appears, so the result is optimal with any admissible heuristic.
+    best_g = {start: 0}
     explored = []
 
     while priority_queue:
         f, g, node, path = heapq.heappop(priority_queue)
 
-        if node in visited:
+        if g > best_g[node]:  # stale entry: a cheaper path was pushed later
             continue
 
-        visited.add(node)
         explored.append(node)
 
         if node == goal:
             return path, explored
 
         for neighbor, edge_cost in graph[node]:
-            if neighbor not in visited:
-                g_new = g + edge_cost
+            g_new = g + edge_cost
+            if g_new < best_g.get(neighbor, float("inf")):
+                best_g[neighbor] = g_new
                 f_new = g_new + heuristic[neighbor]
                 heapq.heappush(priority_queue, (f_new, g_new, neighbor, path + [neighbor]))
 

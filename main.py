@@ -1,3 +1,5 @@
+import math
+
 from utils import *
 
 ALGORITHMS = {
@@ -25,7 +27,9 @@ def _ask_heuristic(graph, preloaded=None):
         while True:
             try:
                 h = float(input(f"    h({node}): "))
-                if h < 0:
+                if not math.isfinite(h):
+                    print("  Error: heuristic must be a finite number.")
+                elif h < 0:
                     print("  Error: heuristic must be non-negative.")
                 else:
                     heuristic[node] = h
