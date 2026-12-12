@@ -1,3 +1,5 @@
+import math
+
 # build a graph
 def build_graph():
     graph = {}
@@ -61,11 +63,11 @@ def read_graph():
         else:
             break
 
-    t = _read_positive_int("Number of transactions: ", allow_zero=True)
+    t = _read_positive_int("Number of transitions: ", allow_zero=True)
 
     for i in range(t):
         while True:
-            line = input(f"Transaction {i + 1} (Format: origin destination cost): ").split()
+            line = input(f"Transition {i + 1} (Format: origin destination cost): ").split()
             if len(line) != 3:
                 print("  Error: enter exactly 3 values: origin destination cost.")
                 continue
@@ -84,6 +86,9 @@ def read_graph():
                 continue
             try:
                 cost = float(raw_cost)
+                if not math.isfinite(cost):
+                    print("  Error: cost must be a finite number.")
+                    continue
                 if cost < 0:
                     print("  Error: cost must be non-negative.")
                     continue
